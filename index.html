@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#f7f3ec" />
+        <meta name="theme-color" content="#e40613" />
         <meta
             name="description"
             content="We provide catering and event-equipment hire for corporate and social occasions across Kenya and beyond."
@@ -61,7 +61,8 @@
                     <a href="/services.html" data-nav-link
                         >Our services &amp; events</a
                     >
-                    <a href="/gallery.html" data-nav-link>Gallery</a>
+                    <a href="/gallery.html" data-nav-link>Gallery</a
+                    ><a href="/venue.html" data-nav-link>Aspire Gardens</a>
 
                     <a class="nav-cta" href="/contact.html" data-nav-link
                         >Contact us</a
@@ -74,7 +75,7 @@
             <section class="hero hero--photo" aria-labelledby="hero-title">
                 <img
                     class="hero__backdrop"
-                    src="/images/hero background.jpg"
+                    src="/images/hero-background.jpg"
                     alt=""
                     width="2048"
                     height="1365"
@@ -83,7 +84,9 @@
                 <div class="hero__shade" aria-hidden="true"></div>
                 <div class="container hero__inner">
                     <div class="hero__copy reveal">
-                        
+                        <p class="eyebrow eyebrow--light">
+                
+                        </p>
                         <h1 id="hero-title">
                             Set the scene.<br /><em>Gather beautifully.</em>
                         </h1>
@@ -172,78 +175,59 @@
                         >See our services</a
                     >
                 </div>
-                <div class="occasion-feature" data-occasion-feature>
-                    <div class="occasion-feature__stories">
-                        <article
-                            class="occasion-story is-active"
-                            data-occasion-step
+                <div class="home-occasion-layout">
+                    <div class="home-occasion-content">
+                        <p class="eyebrow">Occasions we cater for</p>
+                        <div
+                            class="occasion-list home-occasion-list"
+                            aria-label="Occasions we serve"
                         >
-                            <h3>
-                                <a
-                                    class="occasion-story__title"
-                                    href="/services.html#occasions"
-                                    >Corporate and social</a
-                                >
-                            </h3>
-                            <p>
-                                We support corporate and social gatherings
-                                through catering and event-equipment hire shaped
-                                around the occasion.
-                            </p>
-                        </article>
-                        <article class="occasion-story" data-occasion-step>
-                            <h3>
-                                <a
-                                    class="occasion-story__title"
-                                    href="/services.html#occasions"
-                                    >Weddings and ruracio</a
-                                >
-                            </h3>
-                            <p>
-                                We bring food, attentive service and event
-                                equipment together for wedding celebrations and
-                                ruracio.
-                            </p>
-                        </article>
-                        <article class="occasion-story" data-occasion-step>
-                            <h3>
-                                <a
-                                    class="occasion-story__title"
-                                    href="/services.html#occasions"
-                                    >Birthdays, anniversaries and graduations</a
-                                >
-                            </h3>
-                            <p>
-                                We prepare local and international dishes for
-                                the milestones you celebrate with family,
-                                friends and colleagues.
-                            </p>
-                        </article>
-                        <article class="occasion-story" data-occasion-step>
-                            <h3>
-                                <a
-                                    class="occasion-story__title"
-                                    href="/services.html#occasions"
-                                    >Remembrance gatherings</a
-                                >
-                            </h3>
-                            <p>
-                                We provide catering and event support for
-                                burials and the gatherings where families come
-                                together to remember.
-                            </p>
-                        </article>
+                            <article>
+                                <span>01</span>
+                                <h3>Corporate events</h3>
+                            </article>
+                            <article>
+                                <span>02</span>
+                                <h3>Social events</h3>
+                            </article>
+                            <article>
+                                <span>03</span>
+                                <h3>Weddings</h3>
+                            </article>
+                            <article>
+                                <span>04</span>
+                                <h3>Ruracio</h3>
+                            </article>
+                            <article>
+                                <span>05</span>
+                                <h3>Birthdays</h3>
+                            </article>
+                            <article>
+                                <span>06</span>
+                                <h3>Anniversaries</h3>
+                            </article>
+                            <article>
+                                <span>07</span>
+                                <h3>Graduation ceremonies</h3>
+                            </article>
+                            <article>
+                                <span>08</span>
+                                <h3>Burials</h3>
+                            </article>
+                        </div>
                     </div>
-                    <figure class="occasion-feature__visual">
-                        <img
-                            src="/images/events/tented-event.jpg"
-                            alt="White marquees arranged for an outdoor gathering"
-                            width="1280"
-                            height="417"
-                            loading="lazy"
-                        />
+                    <figure class="home-occasion-visual">
+                        <div class="home-occasion-visual__frame">
+                            <img
+                                src="/images/events/outdoor-tent-setup.jpg"
+                                alt="A decorated white outdoor event tent with a red carpet and floral stands"
+                                width="573"
+                                height="445"
+                                loading="lazy"
+                            />
+                        </div>
                         <figcaption>
-                            A tented event setup prepared for guests
+                            An outdoor event setting prepared for guests
                         </figcaption>
                     </figure>
                 </div>
@@ -355,18 +339,6 @@
                     </div>
                 </div>
             </section>
-
-            <section class="closing-banner">
-                <div class="container closing-banner__inner reveal">
-                    <p class="eyebrow eyebrow--light">Kenya &amp; beyond</p>
-                    <h2>
-                        Planning a gathering?<br /><em>Let's talk details.</em>
-                    </h2>
-                    <a class="button button--light" href="/contact.html"
-                        >Contact us</a
-                    >
-                </div>
-            </section>
         </main>
 
         <footer class="site-footer">
@@ -398,6 +370,7 @@
                     <a href="/about.html">About us</a
                     ><a href="/services.html">Our services &amp; events</a
                     ><a href="/gallery.html">Gallery</a
+                    ><a href="/venue.html">Aspire Gardens</a
                     ><a href="/contact.html">Contact us</a>
                 </div>
                 <div class="footer-column footer-column--social">
