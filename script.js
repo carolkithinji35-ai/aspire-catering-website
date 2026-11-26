@@ -50,8 +50,15 @@ document.querySelectorAll("[data-nav-link]").forEach((link) => {
 
 const homeHero = document.querySelector(".home-page .hero--photo");
 if (header && homeHero) {
-    const updateHomeHeader = (isAfterHero) =>
+    const updateHomeHeader = (isAfterHero) => {
         header.classList.toggle("is-after-hero", isAfterHero);
+        const homeLogo = header.querySelector("[data-home-logo]");
+        if (homeLogo) {
+            homeLogo.src = isAfterHero
+                ? homeLogo.dataset.logoLight
+                : homeLogo.dataset.logoDark;
+        }
+    };
     if ("IntersectionObserver" in window) {
         const homeHeaderObserver = new IntersectionObserver(
             ([entry]) => {
