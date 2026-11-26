@@ -24,6 +24,47 @@
             crossorigin
         />
         <link rel="stylesheet" href="/styles.css" />
+        <style>
+            .home-page .hero--photo .hero__actions .text-link::after {
+                content: "⟶";
+                display: inline-block;
+                transform-origin: left center;
+                transition: transform 220ms ease;
+            }
+            .home-page .hero--photo .hero__actions .text-link:hover::after,
+            .home-page .hero--photo .hero__actions .text-link:focus-visible::after {
+                transform: scaleX(1.55);
+            }
+            .home-page .home-occasion-layout > .home-occasion-visual {
+                order: -1;
+            }
+            @media (max-width: 560px) {
+                .home-page .hero--photo .hero__actions {
+                    flex-direction: row;
+                    flex-wrap: nowrap;
+                    align-items: center;
+                    justify-content: center;
+                    gap: clamp(0.35rem, 2vw, 0.65rem);
+                    width: 100%;
+                }
+                .home-page .hero--photo .hero__actions > .button,
+                .home-page .hero--photo .hero__actions > .text-link {
+                    flex: 1 1 0;
+                    justify-content: center;
+                    min-width: 0;
+                    white-space: nowrap;
+                }
+                .home-page .hero--photo .hero__actions > .button {
+                    padding: 0.7rem 0.5rem;
+                    font-size: clamp(0.62rem, 2.55vw, 0.78rem);
+                }
+                .home-page .hero--photo .hero__actions > .text-link {
+                    gap: 0.3rem;
+                    padding-bottom: 0.25rem;
+                    font-size: clamp(0.62rem, 2.5vw, 0.78rem);
+                }
+            }
+        </style>
         <script src="/script.js" defer></script>
     </head>
     <body class="home-page">

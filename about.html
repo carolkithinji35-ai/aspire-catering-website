@@ -24,16 +24,24 @@
             crossorigin
         />
         <link rel="stylesheet" href="/styles.css" />
+        <style>
+            .about-page main > .section {
+                padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+            }
+            .about-page main > .why-choose {
+                padding-block: clamp(2.75rem, 4vw, 4rem);
+            }
+        </style>
         <script src="/script.js" defer></script>
     </head>
-    <body>
+    <body class="about-page">
         <a class="skip-link" href="#main">Skip to content</a>
 
         <header class="site-header">
             <div class="container site-header__inner">
                 <a class="brand" href="/" aria-label="Aspire home"
                     ><img
-                        src="/images/brand/aspire-chef-cap-wordmark.png"
+                        src="/images/logos/aspire-logo-red-transparent.png"
                         alt="Aspire logo with chef cap"
                         width="120"
                         height="96" /></a
@@ -314,7 +322,7 @@
                 <div class="footer-brand-block">
                     <a href="/" aria-label="Aspire home"
                         ><img
-                            src="/images/brand/aspire-chef-cap-wordmark.png"
+                            src="/images/logos/aspire-logo-red-white-tagline-transparent.png"
                             alt="Aspire logo with chef cap"
                             width="112"
                             height="90"
