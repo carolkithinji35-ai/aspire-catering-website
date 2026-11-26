@@ -3697,3 +3697,34 @@ i {
 .gallery-card > .gallery-item img {
     filter: contrast(1.08) saturate(1.12) brightness(1.02);
 }
+
+/* Requested homepage hero adjustments only. */
+.home-page .hero--photo .hero__inner {
+    justify-content: center;
+}
+.home-page .hero--photo .hero__copy {
+    flex: 0 1 700px;
+    width: min(700px, 90vw);
+    margin-inline: auto;
+    text-align: center;
+}
+.home-page .hero--photo h1 {
+    margin-inline: auto;
+}
+.home-page .hero--photo .hero__intro {
+    margin-inline: auto;
+}
+.home-page .hero--photo .hero__actions,
+.home-page .hero--photo .hero__values {
+    justify-content: center;
+}
+.home-page .hero--photo .hero__shade {
+    background: rgba(0, 0, 0, 0.80);
+}
+.home-page .home-about {
+    margin-top: clamp(2rem, 5vw, 4rem);
+}
+.home-page .home-about__copy > .eyebrow {
+    margin-bottom: 1.3rem;
+    color: var(--red);
+}
