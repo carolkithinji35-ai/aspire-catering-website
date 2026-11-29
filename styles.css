@@ -2461,7 +2461,7 @@ em {
 .nav-cta,
 .button,
 .filter-button {
-    border-radius: 8px;
+    border-radius: 999px;
 }
 .nav-cta {
     gap: 0;
@@ -3915,4 +3915,9 @@ img {
     .venue-photo-placeholder:first-child {
         margin-bottom: 0.7rem;
     }
+}
+
+
+button:not(.menu-toggle):not(.gallery-item) {
+    border-radius: 999px;
 }
