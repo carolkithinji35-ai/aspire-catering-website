@@ -24,6 +24,115 @@
             crossorigin
         />
         <link rel="stylesheet" href="/styles.css" />
+        <style>
+            /* Hero buttons: same pill style as the home page */
+            .venue-hero.hero--photo .hero__actions > .button,
+            .venue-hero.hero--photo .hero__actions > .text-link {
+                display: inline-flex;
+                width: 15rem;
+                height: 3.4rem;
+                min-height: 3.4rem;
+                flex: 0 0 15rem;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                border-radius: 999px;
+                padding: 0.7rem 1rem;
+                text-align: center;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+            .venue-hero.hero--photo .hero__actions > .text-link {
+                gap: 0.4rem;
+                border: 1px solid rgba(255, 255, 255, 0.82);
+                color: #fff;
+            }
+            .venue-hero.hero--photo .hero__actions > .text-link:hover,
+            .venue-hero.hero--photo .hero__actions > .text-link:focus-visible {
+                gap: 0.4rem;
+                border-color: #fff;
+                background: #fff;
+                color: var(--wine);
+            }
+            .venue-hero.hero--photo .hero__actions .text-link::after {
+                content: "⟶";
+                display: inline-block;
+                transform-origin: left center;
+                transition: transform 220ms ease;
+            }
+            .venue-hero.hero--photo .hero__actions .text-link:hover::after,
+            .venue-hero.hero--photo .hero__actions .text-link:focus-visible::after {
+                transform: scaleX(1.55);
+            }
+            @media (max-width: 560px) {
+                .venue-hero.hero--photo .hero__actions {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    align-items: stretch;
+                    gap: 0.5rem;
+                    width: 100%;
+                }
+                .venue-hero.hero--photo .hero__actions > .button,
+                .venue-hero.hero--photo .hero__actions > .text-link {
+                    width: 100%;
+                    height: 3.15rem;
+                    min-height: 3.15rem;
+                    min-width: 0;
+                    padding: 0.45rem 0.25rem;
+                    font-size: clamp(0.58rem, 2.8vw, 0.75rem);
+                }
+                .venue-hero.hero--photo .hero__actions > .text-link {
+                    gap: 0.25rem;
+                }
+            }
+
+            /* ===== NEW: map section ===== */
+            .map-section {
+                display: grid;
+                grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+                align-items: center;
+                gap: clamp(2rem, 6vw, 6rem);
+            }
+            .map-section__copy h2 {
+                margin-bottom: 1.1rem;
+            }
+            .map-section__copy > p:not(.eyebrow) {
+                max-width: 440px;
+                color: var(--ink-soft);
+            }
+            .map-section__actions {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 1.2rem;
+                margin-top: 1.5rem;
+            }
+            .map-section__actions .button {
+                border-radius: 999px;
+            }
+            .map-section__frame {
+                overflow: hidden;
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                background: var(--paper-muted);
+                aspect-ratio: 1.45;
+            }
+            .map-section__frame iframe {
+                display: block;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+            @media (max-width: 900px) {
+                .map-section {
+                    grid-template-columns: 1fr;
+                    gap: 1.6rem;
+                }
+                .map-section__frame {
+                    aspect-ratio: 1.2;
+                }
+            }
+        </style>
         <script src="/script.js" defer></script>
     </head>
     <body>
@@ -136,6 +245,46 @@
                 </aside>
             </section>
 
+            <!-- NEW: Map embed -->
+            <section
+                class="section container"
+                id="venue-map"
+                aria-labelledby="venue-map-title"
+            >
+                <div class="map-section">
+                    <div class="map-section__copy">
+                        <p class="eyebrow">Getting here</p>
+                        <h2 id="venue-map-title">
+                            Easy to find on <em>Mati Road.</em>
+                        </h2>
+                        <p>
+                            Aspire Gardens is on Mati Road in Kirige, next to
+                            Riiji River Bridge. Open the map for driving
+                            directions from wherever you are.
+                        </p>
+                        <div class="map-section__actions">
+                            <a
+                                class="button button--red"
+                                href="https://maps.app.goo.gl/tzAYecHN6AyDFhkKA?g_st=ac"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Get directions</a
+                            >
+                        </div>
+                    </div>
+                    <div class="map-section__frame">
+                        <!-- TIP: for an exact pin, replace this src with the link from Google Maps > Share > Embed a map -->
+                        <iframe
+                            title="Map showing Aspire Gardens on Mati Road, Kirige, Meru"
+                            src="https://maps.google.com/maps?q=Aspire+Gardens%2C+Mati+Road%2C+Kirige%2C+Meru%2C+Kenya&amp;z=15&amp;output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                </div>
+            </section>
+
             <section
                 class="section section--wash venue-gallery"
                 aria-labelledby="venue-gallery-title"
@@ -148,10 +297,7 @@
                                 Aspire Gardens<br />in <em>pictures.</em>
                             </h2>
                         </div>
-                        <p class="section-heading__aside">
-                            Thirteen photo spaces are reserved for Aspire
-                            Gardens images.
-                        </p>
+                        
                     </div>
                     <div
                         class="venue-photo-grid"
@@ -164,7 +310,7 @@
                             aria-label="Aspire Gardens photo slot 1"
                             data-photo-slot="garden-01"
                         >
-                            <span>Garden photo 01</span>
+                            <img src="/images/gardens/garden-photo-01.jpeg" alt="Aspire Gardens grounds photo 1" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -172,7 +318,7 @@
                             aria-label="Aspire Gardens photo slot 2"
                             data-photo-slot="garden-02"
                         >
-                            <span>Garden photo 02</span>
+                            <img src="/images/gardens/garden-photo-02.jpeg" alt="Aspire Gardens grounds photo 2" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -180,7 +326,7 @@
                             aria-label="Aspire Gardens photo slot 3"
                             data-photo-slot="garden-03"
                         >
-                            <span>Garden photo 03</span>
+                            <img src="/images/gardens/garden-photo-03.jpeg" alt="Aspire Gardens grounds photo 3" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -188,7 +334,7 @@
                             aria-label="Aspire Gardens photo slot 4"
                             data-photo-slot="garden-04"
                         >
-                            <span>Garden photo 04</span>
+                            <img src="/images/gardens/garden-photo-04.jpeg" alt="Aspire Gardens grounds photo 4" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -196,7 +342,7 @@
                             aria-label="Aspire Gardens photo slot 5"
                             data-photo-slot="garden-05"
                         >
-                            <span>Garden photo 05</span>
+                            <img src="/images/gardens/garden-photo-05.jpeg" alt="Aspire Gardens grounds photo 5" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -204,7 +350,7 @@
                             aria-label="Aspire Gardens photo slot 6"
                             data-photo-slot="garden-06"
                         >
-                            <span>Garden photo 06</span>
+                            <img src="/images/gardens/garden-photo-06.jpeg" alt="Aspire Gardens grounds photo 6" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -212,7 +358,7 @@
                             aria-label="Aspire Gardens photo slot 7"
                             data-photo-slot="garden-07"
                         >
-                            <span>Garden photo 07</span>
+                            <img src="/images/gardens/garden-photo-07.jpeg" alt="Aspire Gardens grounds photo 7" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -220,7 +366,7 @@
                             aria-label="Aspire Gardens photo slot 8"
                             data-photo-slot="garden-08"
                         >
-                            <span>Garden photo 08</span>
+                            <img src="/images/gardens/garden-photo-08.jpeg" alt="Aspire Gardens grounds photo 8" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -228,7 +374,7 @@
                             aria-label="Aspire Gardens photo slot 9"
                             data-photo-slot="garden-09"
                         >
-                            <span>Garden photo 09</span>
+                            <img src="/images/gardens/garden-photo-09.jpeg" alt="Aspire Gardens grounds photo 9" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -236,7 +382,7 @@
                             aria-label="Aspire Gardens photo slot 10"
                             data-photo-slot="garden-10"
                         >
-                            <span>Garden photo 10</span>
+                            <img src="/images/gardens/garden-photo-10.jpeg" alt="Aspire Gardens grounds photo 10" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -244,7 +390,7 @@
                             aria-label="Aspire Gardens photo slot 11"
                             data-photo-slot="garden-11"
                         >
-                            <span>Garden photo 11</span>
+                            <img src="/images/gardens/garden-photo-11.jpeg" alt="Aspire Gardens grounds photo 11" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
@@ -252,15 +398,15 @@
                             aria-label="Aspire Gardens photo slot 12"
                             data-photo-slot="garden-12"
                         >
-                            <span>Garden photo 12</span>
+                            <img src="/images/gardens/garden-photo-12.jpeg" alt="Aspire Gardens grounds photo 12" loading="lazy" />
                         </div>
                         <div
                             class="venue-photo-placeholder"
                             role="img"
-                            aria-label="Aspire Gardens photo slot 13"
-                            data-photo-slot="garden-13"
+                            aria-label="Aspire Gardens entrance photo"
+                            data-photo-slot="garden-entrance"
                         >
-                            <span>Garden photo 13</span>
+                            <img src="/images/gardens/garden-entrance.jpeg" alt="Entrance to Aspire Gardens" loading="lazy" />
                         </div>
                     </div>
                 </div>
