@@ -533,8 +533,8 @@ h3 em {
 .closing-banner {
     position: relative;
     overflow: hidden;
-    background: var(--wine);
-    color: white;
+    background: var(--paper-muted);
+    color: var(--ink);
 }
 .closing-banner::after {
     position: absolute;
@@ -3262,7 +3262,7 @@ i {
 .venue-closing .closing-banner__inner > p:not(.eyebrow) {
     max-width: 520px;
     margin-bottom: 1.5rem;
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--ink-soft);
 }
 .gallery-grid {
     display: grid;

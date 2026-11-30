@@ -1,6 +1,5 @@
 const SOCIAL_LINKS = {
     facebook: "https://www.facebook.com/share/1QkwGP2gL7/",
-    twitter: "",
     instagram: "https://www.instagram.com/aspirecateringservices",
     tiktok: "https://www.tiktok.com/@aspirecatering",
 };
