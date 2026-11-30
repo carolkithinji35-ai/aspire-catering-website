@@ -798,6 +798,16 @@ h3 em {
     align-items: center;
     gap: clamp(3rem, 7vw, 7rem);
 }
+@media (min-width: 801px) {
+    #equipment .equipment-layout__image {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    #equipment .equipment-layout__copy {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
 .equipment-layout__image img {
     width: 100%;
     aspect-ratio: 1.28;
@@ -961,6 +971,28 @@ h3 em {
     margin: 1.4rem 0 0;
     color: var(--ink-soft);
     font-size: 0.78rem;
+}
+.team-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 4rem);
+}
+.team-layout__image {
+    width: 100%;
+    margin: 0;
+}
+.team-layout__image img {
+    width: 100%;
+}
+@media (max-width: 900px) {
+    .team-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .team-layout__image {
+        max-width: 700px;
+    }
 }
 .profile-intro {
     max-width: 870px;
@@ -3762,42 +3794,6 @@ img {
 .home-about__visual {
     border: 0;
 }
-.home-page .home-about__visual img {
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(0, 0, 0, 0.12) 5%,
-        rgba(0, 0, 0, 0.52) 12%,
-        #000 20%
-    );
-    mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(0, 0, 0, 0.12) 5%,
-        rgba(0, 0, 0, 0.52) 12%,
-        #000 20%
-    );
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-}
-@media (max-width: 900px) {
-    .home-page .home-about__visual img {
-        -webkit-mask-image: linear-gradient(
-            to bottom,
-            transparent 0%,
-            rgba(0, 0, 0, 0.12) 5%,
-            rgba(0, 0, 0, 0.52) 12%,
-            #000 20%
-        );
-        mask-image: linear-gradient(
-            to bottom,
-            transparent 0%,
-            rgba(0, 0, 0, 0.12) 5%,
-            rgba(0, 0, 0, 0.52) 12%,
-            #000 20%
-        );
-    }
-}
 
 .gardens-preview {
     display: grid;
@@ -3805,7 +3801,11 @@ img {
     align-items: center;
     gap: clamp(2.5rem, 6vw, 6rem);
 }
+.gardens-preview-section {
+    padding-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
+}
 .gardens-preview__image {
+    order: 2;
     overflow: hidden;
     margin: 0;
 }
@@ -3815,6 +3815,7 @@ img {
     object-fit: cover;
 }
 .gardens-preview__copy {
+    order: 1;
     max-width: 560px;
 }
 .gardens-preview__copy h2 {
