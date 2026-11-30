@@ -2161,6 +2161,10 @@ var {
         align-items: flex-end;
         padding-bottom: 4rem;
     }
+    .home-page .hero--photo .hero__inner {
+        align-items: center;
+        padding-bottom: 0;
+    }
     .hero--photo .hero__copy {
         flex: 1 1 auto;
         width: 100%;

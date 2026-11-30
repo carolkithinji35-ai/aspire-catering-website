@@ -1,7 +1,8 @@
 const SOCIAL_LINKS = {
-    facebook: "",
+    facebook: "https://www.facebook.com/share/1QkwGP2gL7/",
     twitter: "",
-    instagram: "",
+    instagram: "https://www.instagram.com/aspirecateringservices",
+    tiktok: "https://www.tiktok.com/@aspirecatering",
 };
 
 const header = document.querySelector(".site-header");
@@ -90,13 +91,39 @@ document.querySelectorAll("[data-social-slot]").forEach((slot) => {
     link.href = url.href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    const platformName = slot.dataset.socialSlot;
     link.setAttribute(
         "aria-label",
-        slot.getAttribute("aria-label") || slot.dataset.socialSlot,
+        `${platformName.charAt(0).toUpperCase()}${platformName.slice(1)} profile`,
     );
     link.innerHTML = slot.innerHTML;
     slot.replaceWith(link);
 });
+
+const tiktokValue = SOCIAL_LINKS.tiktok?.trim();
+if (tiktokValue) {
+    let tiktokUrl;
+    try {
+        tiktokUrl = new URL(tiktokValue);
+    } catch {
+        tiktokUrl = null;
+    }
+    if (tiktokUrl?.protocol === "https:") {
+        document.querySelectorAll(".social-links").forEach((socialNav) => {
+            if (socialNav.querySelector('[data-social-link="tiktok"]')) return;
+            const link = document.createElement("a");
+            link.className = "social-link";
+            link.href = tiktokUrl.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.setAttribute("aria-label", "TikTok profile");
+            link.dataset.socialLink = "tiktok";
+            link.innerHTML =
+                '<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.21v13.67a2.9 2.9 0 0 1-5.32 1.6 2.9 2.9 0 0 1 2.44-4.52c.27 0 .54.04.8.11V9.59a6.12 6.12 0 0 0-.8-.05 6.12 6.12 0 1 0 6.12 6.12V8.72a8 8 0 0 0 4.68 1.5V7.01a4.84 4.84 0 0 1-.94-.32z"/></svg>';
+            socialNav.append(link);
+        });
+    }
+}
 
 const siteStatus = document.querySelector("#site-status");
 const reducedMotionQuery = window.matchMedia(
